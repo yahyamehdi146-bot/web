@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Awan Tech — Premium Tech Store | Dubai & UAE</title>
+<meta name="description" content="Awan Tech by Ahsan Awan — Premium laptops, mobiles, repairs & accessories. Serving Dubai, UAE and Pakistan. WhatsApp: +92 319 0832567">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=DM+Mono:wght@400;500&display=swap');
+
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth;}
+
+:root{
+  --gold:#c9a84c;
+  --gold2:#e8c46a;
+  --gold3:#f5d78e;
+  --dark:#06070c;
+  --dark2:#090b12;
+  --card:#0e1018;
+  --card2:#12141f;
+  --border:#1c1f2e;
+  --border2:#252840;
+  --text:#e2e4f0;
+  --muted:#454866;
+  --muted2:#6b6f8a;
+  --white:#fff;
+}
+
+body{font-family:'Outfit',sans-serif;background:var(--dark);color:var(--text);overflow-x:hidden;}
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:var(--dark);}
+::-webkit-scrollbar-thumb{background:var(--gold);border-radius:2px;}
+
+/* ===== NAVBAR ===== */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:500;height:66px;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 36px;
+  background:rgba(6,7,12,0.85);backdrop-filter:blur(24px);
+  border-bottom:1px solid rgba(201,168,76,0.08);
+  transition:background 0.3s;
+}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;}
+.logo-mark{
+  width:38px;height:38px;border-radius:10px;
+  background:linear-gradient(135deg,var(--gold),#a07830);
+  display:flex;align-items:center;justify-content:center;
+  font-weight:900;font-size:1rem;color:#fff;
+  box-shadow:0 4px 16px rgba(201,168,76,0.25);
+}
+.logo-name{font-weight:800;font-size:1.2rem;color:#fff;}
+.logo-name span{color:var(--gold);}
+
+.nav-links{display:flex;gap:4px;}
+.nav-links a{
+  color:var(--muted2);text-decoration:none;font-size:0.85rem;font-weight:500;
+  padding:7px 14px;border-radius:8px;transition:all 0.2s;
+}
+.nav-links a:hover{color:#fff;background:rgba(255,255,255,0.05);}
+
+.nav-right{display:flex;align-items:center;gap:10px;}
+.uae-flag{
+  display:flex;align-items:center;gap:6px;
+  font-size:0.75rem;color:var(--muted2);
+  background:rgba(255,255,255,0.04);border:1px solid var(--border);
+  padding:5px 12px;border-radius:8px;
+}
+.btn-quote{
+  background:linear-gradient(135deg,var(--gold),#a07830);
+  color:#fff;border:none;padding:9px 22px;border-radius:8px;
+  font-weight:700;font-size:0.85rem;cursor:pointer;
+  text-decoration:none;font-family:'Outfit',sans-serif;
+  transition:all 0.2s;box-shadow:0 4px 16px rgba(201,168,76,0.2);
+}
+.btn-quote:hover{transform:translateY(-1px);box-shadow:0 6px 24px rgba(201,168,76,0.35);}
+
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px;}
+.hamburger span{width:22px;height:2px;background:#fff;border-radius:1px;display:block;}
+
+/* MOBILE MENU */
+.mob-menu{
+  position:fixed;inset:0;z-index:490;
+  background:rgba(6,7,12,0.98);backdrop-filter:blur(20px);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;
+  opacity:0;pointer-events:none;transition:opacity 0.3s;
+}
+.mob-menu.open{opacity:1;pointer-events:all;}
+.mob-menu a{color:#fff;text-decoration:none;font-size:1.5rem;font-weight:700;opacity:0.6;transition:opacity 0.2s;}
+.mob-menu a:hover{opacity:1;}
+.mob-close{position:absolute;top:22px;right:28px;background:none;border:none;color:#fff;font-size:1.5rem;cursor:pointer;}
+
+/* ===== HERO ===== */
+.hero{
+  min-height:100vh;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  text-align:center;padding:130px 28px 80px;
+  position:relative;overflow:hidden;
+}
+
+/* Dubai skyline silhouette */
+.skyline{
+  position:absolute;bottom:0;left:0;right:0;height:220px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 220'%3E%3Cpath fill='rgba(201,168,76,0.04)' d='M0,220 L0,160 L40,160 L40,120 L60,120 L60,80 L80,80 L80,60 L100,60 L100,40 L120,40 L120,60 L140,60 L140,100 L160,100 L160,140 L180,140 L180,80 L200,80 L200,30 L210,30 L210,10 L220,10 L220,30 L230,30 L230,80 L250,80 L250,120 L270,120 L270,90 L290,90 L290,60 L310,60 L310,40 L330,40 L330,20 L340,20 L340,5 L350,5 L350,20 L360,20 L360,40 L380,40 L380,70 L400,70 L400,100 L420,100 L420,140 L450,140 L450,100 L480,100 L480,70 L510,70 L510,50 L530,50 L530,30 L545,30 L545,15 L555,15 L555,5 L565,5 L565,15 L575,15 L575,30 L590,30 L590,50 L610,50 L610,80 L640,80 L640,110 L670,110 L670,80 L700,80 L700,50 L720,50 L720,30 L740,30 L740,10 L755,10 L755,0 L765,0 L765,10 L780,10 L780,30 L800,30 L800,60 L830,60 L830,90 L860,90 L860,120 L890,120 L890,90 L920,90 L920,60 L950,60 L950,40 L970,40 L970,20 L985,20 L985,5 L995,5 L995,20 L1010,20 L1010,40 L1030,40 L1030,70 L1060,70 L1060,100 L1090,100 L1090,130 L1120,130 L1120,100 L1150,100 L1150,70 L1180,70 L1180,50 L1200,50 L1200,80 L1230,80 L1230,110 L1260,110 L1260,140 L1290,140 L1290,160 L1320,160 L1320,140 L1360,140 L1360,160 L1400,160 L1400,180 L1440,180 L1440,220 Z'/%3E%3C/svg%3E") no-repeat bottom;
+  background-size:cover;
+  pointer-events:none;
+}
+
+/* Orbs */
+.orb{position:absolute;border-radius:50%;filter:blur(100px);pointer-events:none;}
+.orb1{width:600px;height:600px;background:rgba(201,168,76,0.06);top:-150px;left:-150px;animation:orb1 14s ease-in-out infinite;}
+.orb2{width:400px;height:400px;background:rgba(100,80,200,0.05);bottom:0;right:-100px;animation:orb2 18s ease-in-out infinite;}
+.orb3{width:300px;height:300px;background:rgba(201,168,76,0.04);top:50%;left:60%;animation:orb1 20s ease-in-out infinite reverse;}
+@keyframes orb1{0%,100%{transform:translate(0,0);}50%{transform:translate(50px,40px);}}
+@keyframes orb2{0%,100%{transform:translate(0,0);}50%{transform:translate(-40px,50px);}}
+
+/* Grid */
+.hero-grid{
+  position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(201,168,76,0.025) 1px,transparent 1px),linear-gradient(90deg,rgba(201,168,76,0.025) 1px,transparent 1px);
+  background-size:70px 70px;
+  mask-image:radial-gradient(ellipse 75% 75% at 50% 50%,black 20%,transparent 100%);
+}
+
+.hero-content{position:relative;z-index:2;max-width:760px;}
+
+.hero-pill{
+  display:inline-flex;align-items:center;gap:10px;
+  border:1px solid rgba(201,168,76,0.2);background:rgba(201,168,76,0.05);
+  border-radius:999px;padding:7px 20px 7px 8px;
+  font-size:0.78rem;color:var(--gold2);margin-bottom:28px;font-weight:500;
+}
+.pill-flag{font-size:1rem;}
+.pill-dot{width:6px;height:6px;border-radius:50%;background:var(--gold);animation:glow 2s infinite;}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(201,168,76,0.5);}50%{box-shadow:0 0 0 6px rgba(201,168,76,0);}}
+
+h1{
+  font-size:clamp(2.4rem,7vw,4.4rem);font-weight:900;
+  line-height:1.02;letter-spacing:-2px;color:#fff;margin-bottom:20px;
+}
+h1 .grad{
+  background:linear-gradient(135deg,var(--gold3) 0%,var(--gold) 50%,#8a6020 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+h1 .dim{color:rgba(255,255,255,0.28);}
+
+.hero-sub{font-size:1rem;color:var(--muted2);line-height:1.8;max-width:520px;margin:0 auto 36px;}
+
+.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:52px;}
+.btn-main{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:14px 30px;border-radius:10px;font-weight:700;font-size:0.95rem;
+  text-decoration:none;border:none;cursor:pointer;font-family:'Outfit',sans-serif;transition:all 0.2s;
+}
+.btn-main.gold{
+  background:linear-gradient(135deg,var(--gold),#8a6020);color:#fff;
+  box-shadow:0 8px 32px rgba(201,168,76,0.25);
+}
+.btn-main.gold:hover{transform:translateY(-2px);box-shadow:0 14px 40px rgba(201,168,76,0.4);}
+.btn-main.outline{
+  background:rgba(255,255,255,0.04);color:rgba(255,255,255,0.75);
+  border:1px solid rgba(255,255,255,0.12);
+}
+.btn-main.outline:hover{background:rgba(255,255,255,0.08);color:#fff;}
+
+.hero-trust{display:flex;align-items:center;gap:24px;flex-wrap:wrap;justify-content:center;padding-top:32px;border-top:1px solid rgba(255,255,255,0.06);}
+.ht{display:flex;align-items:center;gap:7px;font-size:0.8rem;color:var(--muted2);}
+.ht strong{color:rgba(255,255,255,0.65);}
+
+/* ===== MARQUEE ===== */
+.ticker{overflow:hidden;border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--card);padding:13px 0;}
+.ticker-track{display:flex;gap:0;animation:tick 22s linear infinite;white-space:nowrap;}
+.ticker-track:hover{animation-play-state:paused;}
+@keyframes tick{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+.tick-item{display:inline-flex;align-items:center;gap:12px;padding:0 28px;font-size:0.75rem;font-weight:600;color:var(--muted2);text-transform:uppercase;letter-spacing:1.5px;flex-shrink:0;}
+.tick-dot{width:4px;height:4px;border-radius:50%;background:var(--gold);flex-shrink:0;}
+
+/* ===== SECTIONS ===== */
+.sec{padding:90px 36px;max-width:1140px;margin:0 auto;}
+.tag-line{display:inline-block;font-family:'DM Mono',monospace;font-size:0.68rem;letter-spacing:2px;text-transform:uppercase;color:var(--gold);background:rgba(201,168,76,0.07);border:1px solid rgba(201,168,76,0.15);border-radius:4px;padding:4px 10px;margin-bottom:12px;}
+.sec-h{font-size:clamp(1.9rem,4vw,2.7rem);font-weight:800;color:#fff;letter-spacing:-0.5px;margin-bottom:10px;line-height:1.1;}
+.sec-p{color:var(--muted2);font-size:0.9rem;line-height:1.8;max-width:500px;}
+
+/* ===== SERVICES ===== */
+#services{background:var(--dark2);}
+.svc-wrap{max-width:1140px;margin:0 auto;padding:90px 36px;}
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1px;margin-top:48px;border:1px solid var(--border);border-radius:20px;overflow:hidden;}
+.svc{
+  background:var(--card);padding:32px;position:relative;overflow:hidden;
+  border-right:1px solid var(--border);border-bottom:1px solid var(--border);
+  transition:background 0.25s;
+}
+.svc:hover{background:var(--card2);}
+.svc::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold),transparent);transform:scaleX(0);transform-origin:left;transition:transform 0.35s;}
+.svc:hover::after{transform:scaleX(1);}
+.svc-n{font-family:'DM Mono',monospace;font-size:0.65rem;color:var(--muted);margin-bottom:16px;letter-spacing:1px;}
+.svc-ico{font-size:2.2rem;margin-bottom:14px;display:block;}
+.svc-t{font-weight:700;font-size:1rem;color:#fff;margin-bottom:8px;}
+.svc-d{font-size:0.81rem;color:var(--muted2);line-height:1.75;}
+.svc-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px;}
+.stag{font-size:0.65rem;background:rgba(201,168,76,0.07);border:1px solid rgba(201,168,76,0.15);color:var(--gold2);padding:3px 8px;border-radius:4px;font-weight:600;}
+
+/* ===== PRODUCTS ===== */
+#products{background:var(--dark);}
+.prod-head{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-bottom:32px;}
+.filters{display:flex;gap:6px;flex-wrap:wrap;}
+.ftab{background:var(--card);border:1px solid var(--border);color:var(--muted2);padding:7px 16px;border-radius:8px;font-size:0.8rem;font-weight:600;cursor:pointer;transition:all 0.2s;font-family:'Outfit',sans-serif;}
+.ftab.on,.ftab:hover{background:var(--gold);color:#fff;border-color:var(--gold);}
+
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;}
+.pcard{background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:all 0.25s;}
+.pcard:hover{transform:translateY(-5px);border-color:rgba(201,168,76,0.25);box-shadow:0 20px 50px rgba(0,0,0,0.5);}
+.pcard.gone{display:none;}
+
+.pimg{
+  height:190px;overflow:hidden;position:relative;
+  background:var(--card2);display:flex;align-items:center;justify-content:center;
+}
+.pimg img{width:100%;height:100%;object-fit:cover;transition:transform 0.4s;}
+.pcard:hover .pimg img{transform:scale(1.05);}
+.pbadges{position:absolute;top:10px;left:10px;display:flex;gap:5px;z-index:1;}
+.pb{font-size:0.62rem;font-weight:700;padding:3px 7px;border-radius:4px;text-transform:uppercase;letter-spacing:0.5px;}
+.pb.hot{background:#e53935;color:#fff;}
+.pb.new{background:#00b96b;color:#fff;}
+.pb.sale{background:var(--gold);color:#fff;}
+.pb.used{background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.55);border:1px solid rgba(255,255,255,0.08);}
+
+.pbody{padding:18px;}
+.pcat{font-size:0.65rem;text-transform:uppercase;letter-spacing:1.5px;color:var(--gold);font-weight:600;margin-bottom:5px;}
+.pname{font-weight:700;font-size:0.95rem;color:#fff;margin-bottom:5px;line-height:1.3;}
+.pspec{font-size:0.73rem;color:var(--muted2);margin-bottom:14px;line-height:1.6;}
+.pfoot{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.pprice{font-weight:800;font-size:1.05rem;color:#fff;}
+.pprice sub{font-size:0.68rem;color:var(--muted2);font-weight:400;display:block;margin-top:1px;}
+.porder{
+  background:linear-gradient(135deg,var(--gold),#8a6020);
+  color:#fff;border:none;border-radius:8px;
+  padding:9px 16px;font-size:0.78rem;font-weight:700;
+  cursor:pointer;text-decoration:none;
+  transition:all 0.15s;font-family:'Outfit',sans-serif;white-space:nowrap;
+}
+.porder:hover{transform:scale(1.05);box-shadow:0 4px 16px rgba(201,168,76,0.3);}
+
+/* ===== STATS ===== */
+.stats-bar{
+  background:linear-gradient(135deg,#0e0c08,#1a1508);
+  border-top:1px solid rgba(201,168,76,0.1);border-bottom:1px solid rgba(201,168,76,0.1);
+  padding:52px 36px;
+}
+.stats-inner{max-width:900px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center;}
+.stn{font-size:2.4rem;font-weight:900;color:var(--gold2);letter-spacing:-1px;}
+.stl{font-size:0.72rem;color:var(--muted2);text-transform:uppercase;letter-spacing:1.5px;margin-top:4px;}
+
+/* ===== WHY ===== */
+#why{background:var(--dark2);}
+.why-wrap{max-width:1140px;margin:0 auto;padding:90px 36px;}
+.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:48px;}
+.wcard{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:26px;transition:all 0.22s;}
+.wcard:hover{border-color:rgba(201,168,76,0.2);transform:translateY(-3px);}
+.wi{font-size:1.9rem;margin-bottom:13px;}
+.wt{font-weight:700;font-size:0.95rem;color:#fff;margin-bottom:6px;}
+.wd{font-size:0.8rem;color:var(--muted2);line-height:1.75;}
+
+/* ===== REVIEWS ===== */
+#reviews{background:var(--dark);}
+.rev-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:13px;margin-top:44px;}
+.rcard{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:26px;transition:border-color 0.2s;}
+.rcard:hover{border-color:rgba(201,168,76,0.2);}
+.rq{font-size:2rem;color:var(--gold);line-height:1;margin-bottom:10px;opacity:0.6;}
+.rt{font-size:0.84rem;color:var(--muted2);line-height:1.8;margin-bottom:18px;font-style:italic;}
+.ra{display:flex;align-items:center;gap:10px;}
+.rav{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--gold),#6a4010);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:0.9rem;color:#fff;flex-shrink:0;}
+.rname{font-weight:700;font-size:0.85rem;color:#fff;}
+.rloc{font-size:0.72rem;color:var(--muted);}
+.rstars{font-size:0.78rem;letter-spacing:1px;margin-bottom:10px;}
+
+/* ===== CONTACT ===== */
+#contact{background:var(--dark2);}
+.con-wrap{max-width:680px;margin:0 auto;padding:90px 36px;}
+.con-card{background:var(--card);border:1px solid var(--border);border-radius:24px;padding:40px;}
+.con-top{text-align:center;margin-bottom:32px;}
+.con-methods{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:28px;}
+.cm{background:var(--card2);border:1px solid var(--border);border-radius:14px;padding:18px 14px;text-align:center;text-decoration:none;transition:all 0.2s;display:block;}
+.cm:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 8px 28px rgba(201,168,76,0.1);}
+.cm-i{font-size:1.9rem;display:block;margin-bottom:6px;}
+.cm-l{font-size:0.63rem;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:3px;}
+.cm-v{font-weight:700;font-size:0.85rem;color:#fff;}
+
+.fgrid{display:flex;flex-direction:column;gap:10px;}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.flbl{font-size:0.72rem;font-weight:600;color:var(--muted2);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:5px;display:block;}
+input,textarea,select{
+  width:100%;background:var(--card2);border:1.5px solid var(--border);border-radius:10px;
+  color:#fff;padding:12px 14px;font-family:'Outfit',sans-serif;font-size:0.88rem;outline:none;transition:border-color 0.2s,box-shadow 0.2s;
+}
+input::placeholder,textarea::placeholder{color:var(--muted);}
+input:focus,textarea:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,168,76,0.08);}
+select option{background:var(--card2);}
+textarea{resize:vertical;min-height:90px;}
+.fsub{
+  width:100%;background:linear-gradient(135deg,var(--gold),#8a6020);
+  color:#fff;border:none;padding:14px;border-radius:10px;
+  font-weight:700;font-size:0.95rem;cursor:pointer;font-family:'Outfit',sans-serif;
+  box-shadow:0 6px 24px rgba(201,168,76,0.2);transition:all 0.2s;margin-top:4px;
+}
+.fsub:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(201,168,76,0.35);}
+
+/* ===== FOOTER ===== */
+footer{background:var(--dark);border-top:1px solid var(--border);padding:52px 36px 24px;}
+.ft-in{max-width:1140px;margin:0 auto;}
+.ft-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:36px;margin-bottom:44px;}
+.ft-logo{font-weight:900;font-size:1.4rem;color:#fff;margin-bottom:8px;}
+.ft-logo span{color:var(--gold);}
+.ft-tag{font-size:0.78rem;color:var(--muted2);line-height:1.7;max-width:220px;}
+.ft-cols{display:flex;gap:52px;flex-wrap:wrap;}
+.ft-col h4{font-weight:700;font-size:0.72rem;text-transform:uppercase;letter-spacing:1.5px;color:rgba(255,255,255,0.3);margin-bottom:14px;}
+.ft-col a{display:block;color:var(--muted2);text-decoration:none;font-size:0.82rem;margin-bottom:9px;transition:color 0.2s;}
+.ft-col a:hover{color:#fff;}
+.ft-bot{padding-top:24px;border-top:1px solid var(--border);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+.ft-copy{font-size:0.72rem;color:var(--muted);}
+
+/* ===== FLOATING WA ===== */
+.wa-float{
+  position:fixed;bottom:28px;right:28px;z-index:400;
+  width:60px;height:60px;border-radius:50%;
+  background:linear-gradient(135deg,#25d366,#128c7e);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.8rem;text-decoration:none;
+  box-shadow:0 6px 30px rgba(37,211,102,0.4);
+  transition:transform 0.2s,box-shadow 0.2s;
+}
+.wa-float:hover{transform:scale(1.1);}
+.wa-tip{
+  position:absolute;right:70px;background:var(--card2);border:1px solid var(--border);
+  border-radius:8px;padding:6px 12px;font-size:0.75rem;color:#fff;
+  white-space:nowrap;opacity:0;transition:opacity 0.2s;pointer-events:none;
+}
+.wa-float:hover .wa-tip{opacity:1;}
+
+/* ===== TOAST ===== */
+.toast{
+  position:fixed;bottom:100px;right:28px;z-index:600;
+  background:var(--card2);border:1px solid rgba(201,168,76,0.2);
+  border-radius:12px;padding:12px 18px;font-size:0.82rem;color:#fff;
+  max-width:260px;line-height:1.5;
+  transform:translateX(130%);transition:transform 0.35s cubic-bezier(0.34,1.56,0.64,1);
+  box-shadow:0 8px 32px rgba(0,0,0,0.4);
+}
+.toast.on{transform:translateX(0);}
+
+/* ===== REVEAL ===== */
+.rv{opacity:0;transform:translateY(26px);transition:opacity 0.65s,transform 0.65s;}
+.rv.in{opacity:1;transform:translateY(0);}
+.rv.d1{transition-delay:0.1s;}.rv.d2{transition-delay:0.2s;}.rv.d3{transition-delay:0.3s;}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:720px){
+  .nav-links,.uae-flag,.btn-quote{display:none;}
+  .hamburger{display:flex;}
+  h1{letter-spacing:-1px;}
+  .stats-inner{grid-template-columns:repeat(2,1fr);}
+  .frow{grid-template-columns:1fr;}
+  .con-methods{grid-template-columns:1fr 1fr;}
+  .svc-wrap,.why-wrap,.con-wrap,.sec{padding-left:20px;padding-right:20px;}
+  .ft-top{flex-direction:column;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="nav">
+  <a href="#" class="logo">
+    <div class="logo-mark">AT</div>
+    <div class="logo-name">Awan<span>Tech</span></div>
+  </a>
+  <div class="nav-links">
+    <a href="#services">Services</a>
+    <a href="#products">Products</a>
+    <a href="#why">Why Us</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="nav-right">
+    <div class="uae-flag">🇦🇪 Dubai, UAE</div>
+    <a href="#contact" class="btn-quote">Get Quote</a>
+  </div>
+  <button class="hamburger" onclick="mobToggle()"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- MOB MENU -->
+<div class="mob-menu" id="mobM">
+  <button class="mob-close" onclick="mobToggle()">✕</button>
+  <a href="#services" onclick="mobToggle()">Services</a>
+  <a href="#products" onclick="mobToggle()">Products</a>
+  <a href="#why" onclick="mobToggle()">Why Us</a>
+  <a href="#reviews" onclick="mobToggle()">Reviews</a>
+  <a href="#contact" onclick="mobToggle()">Contact</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div>
+  <div class="hero-grid"></div>
+  <div class="skyline"></div>
+  <div class="hero-content">
+    <div class="hero-pill">
+      <span class="pill-flag">🇦🇪</span>
+      Serving Dubai & UAE
+      <span class="pill-dot"></span>
+      <span style="color:var(--muted2)">|</span>
+      <span class="pill-flag">🇵🇰</span>
+      Pakistan
+    </div>
+    <h1>
+      Your Premium<br>
+      <span class="grad">Tech Partner</span><br>
+      <span class="dim">in the Gulf</span>
+    </h1>
+    <p class="hero-sub">Laptops, mobiles, expert repairs & premium accessories — trusted by clients across Dubai, UAE and Pakistan. Quality is our promise.</p>
+    <div class="hero-btns">
+      <a href="#products" class="btn-main gold">🛒 Shop Now</a>
+      <a href="https://wa.me/923190832567" class="btn-main outline" target="_blank">💬 WhatsApp Us</a>
+    </div>
+    <div class="hero-trust">
+      <div class="ht">⚡ <strong>Same Day</strong>&nbsp;Repairs</div>
+      <div class="ht">✅ <strong>Genuine</strong>&nbsp;Products</div>
+      <div class="ht">🚚 <strong>Fast</strong>&nbsp;Delivery</div>
+      <div class="ht">🔒 <strong>Repair</strong>&nbsp;Warranty</div>
+      <div class="ht">💳 <strong>AED &amp; PKR</strong>&nbsp;Accepted</div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track">
+    <span class="tick-item"><span class="tick-dot"></span>Laptop Sales</span>
+    <span class="tick-item"><span class="tick-dot"></span>Laptop Repair</span>
+    <span class="tick-item"><span class="tick-dot"></span>Mobile Phones</span>
+    <span class="tick-item"><span class="tick-dot"></span>Mobile Repair</span>
+    <span class="tick-item"><span class="tick-dot"></span>Accessories</span>
+    <span class="tick-item"><span class="tick-dot"></span>Home Delivery</span>
+    <span class="tick-item"><span class="tick-dot"></span>Dubai & UAE</span>
+    <span class="tick-item"><span class="tick-dot"></span>Pakistan</span>
+    <span class="tick-item"><span class="tick-dot"></span>Laptop Sales</span>
+    <span class="tick-item"><span class="tick-dot"></span>Laptop Repair</span>
+    <span class="tick-item"><span class="tick-dot"></span>Mobile Phones</span>
+    <span class="tick-item"><span class="tick-dot"></span>Mobile Repair</span>
+    <span class="tick-item"><span class="tick-dot"></span>Accessories</span>
+    <span class="tick-item"><span class="tick-dot"></span>Home Delivery</span>
+    <span class="tick-item"><span class="tick-dot"></span>Dubai & UAE</span>
+    <span class="tick-item"><span class="tick-dot"></span>Pakistan</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="svc-wrap">
+    <div class="rv">
+      <div class="tag-line">// services</div>
+      <div class="sec-h">What We Offer</div>
+      <div class="sec-p">Expert tech solutions for clients in Dubai, UAE and Pakistan — from repairs to premium device sales.</div>
+    </div>
+    <div class="svc-grid">
+      <div class="svc rv d1"><div class="svc-n">01</div><span class="svc-ico">💻</span><div class="svc-t">Laptop Sales</div><div class="svc-d">New and refurbished laptops — Dell, HP, Lenovo, Apple MacBook. All specifications, all budgets.</div><div class="svc-tags"><span class="stag">All Brands</span><span class="stag">New & Refurb</span></div></div>
+      <div class="svc rv d2"><div class="svc-n">02</div><span class="svc-ico">🔧</span><div class="svc-t">Laptop Repair</div><div class="svc-d">Screen, battery, keyboard, motherboard, charging — fast expert repair with honest pricing and warranty.</div><div class="svc-tags"><span class="stag">Same Day</span><span class="stag">Warranty</span></div></div>
+      <div class="svc rv d3"><div class="svc-n">03</div><span class="svc-ico">📱</span><div class="svc-t">Mobile Phones</div><div class="svc-d">Latest iPhones, Samsung, Xiaomi and more. UAE warranty, box packed, genuine products only.</div><div class="svc-tags"><span class="stag">UAE Warranty</span><span class="stag">All Brands</span></div></div>
+      <div class="svc rv d1"><div class="svc-n">04</div><span class="svc-ico">🛠️</span><div class="svc-t">Mobile Repair</div><div class="svc-d">Screen replacement, battery, water damage, charging port — certified technicians, quick turnaround.</div><div class="svc-tags"><span class="stag">Certified</span><span class="stag">Guaranteed</span></div></div>
+      <div class="svc rv d2"><div class="svc-n">05</div><span class="svc-ico">🎧</span><div class="svc-t">Accessories</div><div class="svc-d">Premium chargers, covers, earphones, power banks, cables — original brands at best prices.</div><div class="svc-tags"><span class="stag">Original</span><span class="stag">Best Price</span></div></div>
+      <div class="svc rv d3"><div class="svc-n">06</div><span class="svc-ico">✈️</span><div class="svc-t">UAE & Pakistan</div><div class="svc-d">Serving clients in Dubai, Abu Dhabi, Sharjah and across Pakistan. Ship worldwide on request.</div><div class="svc-tags"><span class="stag">Dubai</span><span class="stag">Pakistan</span><span class="stag">Worldwide</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products" style="padding:90px 0;background:var(--dark);">
+  <div style="max-width:1140px;margin:0 auto;padding:0 36px;">
+    <div class="prod-head rv">
+      <div>
+        <div class="tag-line">// products</div>
+        <div class="sec-h">Featured Products</div>
+      </div>
+      <div class="filters">
+        <button class="ftab on" onclick="filt('all',this)">All</button>
+        <button class="ftab" onclick="filt('laptop',this)">💻 Laptops</button>
+        <button class="ftab" onclick="filt('mobile',this)">📱 Mobiles</button>
+        <button class="ftab" onclick="filt('acc',this)">🎧 Accessories</button>
+      </div>
+    </div>
+    <div class="pgrid" id="pg">
+
+      <!-- LAPTOPS -->
+      <div class="pcard rv" data-cat="laptop">
+        <div class="pimg">
+          <img src="https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=500&q=80" alt="Dell Laptop" loading="lazy">
+          <div class="pbadges"><span class="pb hot">🔥 Hot</span><span class="pb used">Refurb</span></div>
+        </div>
+        <div class="pbody">
+          <div class="pcat">Laptop</div>
+          <div class="pname">Dell Core i5 10th Gen</div>
+          <div class="pspec">8GB RAM • 256GB SSD • Win 11 • Verified Condition</div>
+          <div class="pfoot">
+            <div class="pprice">AED 550<sub>PKR ~45,000</sub></div>
+            <a href="https://wa.me/923190832567?text=Hi! I'm interested in: Dell Core i5 10th Gen — AED 550" class="porder" target="_blank">Order →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pcard rv d1" data-cat="laptop">
+        <div class="pimg">
+          <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500&q=80" alt="HP Laptop" loading="lazy">
+          <div class="pbadges"><span class="pb new">✨ New</span></div>
+        </div>
+        <div class="pbody">
+          <div class="pcat">Laptop</div>
+          <div class="pname">HP Pavilion Core i7</div>
+          <div class="pspec">16GB RAM • 512GB SSD • Dedicated GPU • Win 11</div>
+          <div class="pfoot">
+            <div class="pprice">AED 1,450<sub>PKR ~120,000</sub></div>
+            <a href="https://wa.me/923190832567?text=Hi! I'm interested in: HP Pavilion Core i7 — AED 1,450" class="porder" target="_blank">Order →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pcard rv d2" data-cat="laptop">
+        <div class="pimg">
+          <img src="https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?w=500&q=80" alt="MacBook" loading="lazy">
+          <div class="pbadges"><span class="pb hot">🔥 Hot</span></div>
+        </div>
+        <div class="pbody">
+          <div class="pcat">Laptop</div>
+          <div class="pname">MacBook Air M2</div>
+          <div class="pspec">8GB RAM • 256GB SSD • 18hr Battery • Midnight</div>
+          <div class="pfoot">
+            <div class="pprice">AED 2,200<sub>PKR ~185,000</sub></div>
+            <a href="https://wa.me/923190832567?text=Hi! I'm interested in: MacBook Air M2 — AED 2,200" class="porder" target="_blank">Order →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- MOBILES -->
+      <div class="pcard rv" data-cat="mobile">
+        <div class="pimg">
+          <img src="https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=500&q=80" alt="iPhone" loading="lazy">
+          <div class="pbadges"><span class="pb hot">🔥 Hot</span><span class="pb sale">Best Seller</span></div>
+        </div>
+        <div class="pbody">
+          <div class="pcat">Mobile</div>
+          <div class="pname">iPhone 15</div>
+          <div class="pspec">128GB • All Colors • UAE Warranty • Dynamic Island</div>
+          <div class="pfoot">
+            <div class="pprice">AED 2,899<sub>PKR ~240,000</sub></div>
+            <a href="https://wa.me/923190832567?text=Hi! I'm interested in: iPhone 15 — AED 2,899" class="porder" target="_blank">Order →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pcard rv d1" data-cat="mobile">
+        <div class="pimg">
+          <img src="https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=500&q=80" alt="Samsung" loading="lazy">
+          <div class="pbadges"><span class="pb new">✨ New</span></div>
+        </div>
+        <div class="pbody">
+          <div class="pcat">Mobile</div>
+          <div class="pname">Samsung Galaxy S24</div>
+          <div class="pspec">8GB RAM • 256GB • AI Features • UAE Warranty</div>
+          <div class="pfoot">
+            <div class="pprice">AED 2,499<sub>PKR ~205,000</sub></div>
+            <a href="https://wa.me/923190832567?text=Hi! I'm interested in: Samsung Galaxy S24 — AED 2,499" class="porder" target="_blank">Order →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pcard rv d2" data-cat="mobile">
+        <div class="pimg">
+          <img src="https://images.unsplash.com/photo-1567581935884-3349723552ca?w=500&q=80" alt="Xiaomi" loading="lazy">
+          <div class="pbadges"><span class="pb new">✨ New</span></div>
+        </div>
+        <div class="pbody">
+          <div class="pcat">Mobile</div>
+          <div class="pname">Xiaomi 14</div>
+          <div class="pspec">12GB RAM • 256GB • Leica Camera • Fast Charge</div>
+          <div class="pfoot">
+            <div class="pprice">AED 1,799<sub>PKR ~148,000</sub></div>
+            <a href="https://wa.me/923190832567?text=Hi! I'm interested in: Xiaomi 14 — AED 1,799" class="porder" target="_blank">Order →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ACCESSORIES -->
+      <div class="pcard rv" data-cat="acc">
+        <div class="pimg">
+          <img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?w=500&q=80" alt="Earbuds" loading="lazy">
+          <div class="pbadges"><span class="pb new">✨ New</span></div>
+        </div>
+        <div class="pbody">
+          <div class="pcat">Accessory</div>
+          <div class="pname">AirPods Pro 2nd Gen</div>
+          <div class="pspec">Active Noise Cancellation • 30hr Battery • USB-C</div>
+          <div class="pfoot">
+            <div class="pprice">AED 899<sub>PKR ~74,000</sub></div>
+            <a href="https://wa.me/923190832567?text=Hi! I'm interested in: AirPods Pro 2nd Gen — AED 899" class="porder" target="_blank">Order →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pcard rv d1" data-cat="acc">
+        <div class="pimg">
+          <img src="https://images.unsplash.com/photo-1608751819407-8c8672b55e0a?w=500&q=80" alt="Power Bank" loading="lazy">
+          <div class="pbadges"><span class="pb sale">Best Value</span></div>
+        </div>
+        <div class="pbody">
+          <div class="pcat">Accessory</div>
+          <div class="pname">Anker Power Bank 26800mAh</div>
+          <div class="pspec">65W Fast Charge • Charges Laptop • Dual USB-C</div>
+          <div class="pfoot">
+            <div class="pprice">AED 229<sub>PKR ~19,000</sub></div>
+            <a href="https://wa.me/923190832567?text=Hi! I'm interested in: Anker Power Bank 26800mAh — AED 229" class="porder" target="_blank">Order →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pcard rv d2" data-cat="acc">
+        <div class="pimg">
+          <img src="https://images.unsplash.com/photo-1625772452859-1c03d884dcd7?w=500&q=80" alt="Laptop Bag" loading="lazy">
+          <div class="pbadges"><span class="pb new">✨ New</span></div>
+        </div>
+        <div class="pbody">
+          <div class="pcat">Accessory</div>
+          <div class="pname">Premium Laptop Backpack</div>
+          <div class="pspec">Waterproof • 15.6" Fit • Anti-Theft • USB Port</div>
+          <div class="pfoot">
+            <div class="pprice">AED 149<sub>PKR ~12,000</sub></div>
+            <a href="https://wa.me/923190832567?text=Hi! I'm interested in: Premium Laptop Backpack — AED 149" class="porder" target="_blank">Order →</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="rv"><div class="stn">500+</div><div class="stl">Happy Clients</div></div>
+    <div class="rv d1"><div class="stn">6+</div><div class="stl">Years Experience</div></div>
+    <div class="rv d2"><div class="stn">24hr</div><div class="stl">Repair Service</div></div>
+    <div class="rv d3"><div class="stn">2</div><div class="stl">Countries Served</div></div>
+  </div>
+</div>
+
+<!-- WHY -->
+<section id="why">
+  <div class="why-wrap">
+    <div class="rv">
+      <div class="tag-line">// why us</div>
+      <div class="sec-h">Why Choose Awan Tech?</div>
+      <div class="sec-p">Built on trust, quality and honest service — since 2018.</div>
+    </div>
+    <div class="why-grid">
+      <div class="wcard rv"><div class="wi">🏆</div><div class="wt">UAE Market Expertise</div><div class="wd">We understand the Dubai market — UAE warranty, proper documentation and international shipping available.</div></div>
+      <div class="wcard rv d1"><div class="wi">✅</div><div class="wt">100% Genuine Products</div><div class="wd">Every product verified before sale. No grey market, no fakes. Your trust and money are safe with us.</div></div>
+      <div class="wcard rv d2"><div class="wi">⚡</div><div class="wt">Same Day Repairs</div><div class="wd">Most repairs done same day. Expert certified technicians with years of experience.</div></div>
+      <div class="wcard rv"><div class="wi">💰</div><div class="wt">Competitive Pricing</div><div class="wd">Best prices in market. AED and PKR both accepted. Transparent pricing, zero hidden charges.</div></div>
+      <div class="wcard rv d1"><div class="wi">🤝</div><div class="wt">After Sale Support</div><div class="wd">We are here after your purchase too. Full technical support and assistance always available.</div></div>
+      <div class="wcard rv d2"><div class="wi">🔒</div><div class="wt">Repair Warranty</div><div class="wd">All repair work covered by warranty. We stand fully behind our service quality.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews" style="padding:90px 0;">
+  <div class="sec rv">
+    <div class="tag-line">// reviews</div>
+    <div class="sec-h">Client Reviews</div>
+    <div class="sec-p">Real feedback from satisfied clients across UAE and Pakistan.</div>
+    <div class="rev-grid" style="margin-top:44px;">
+      <div class="rcard rv">
+        <div class="rstars">⭐⭐⭐⭐⭐</div>
+        <div class="rq">"</div>
+        <div class="rt">Got my MacBook screen replaced in under 3 hours. Amazing service, very professional and price was better than any shop in Dubai Mall. Highly recommend!</div>
+        <div class="ra"><div class="rav">K</div><div><div class="rname">Khalid Al Mansoori</div><div class="rloc">Dubai, UAE 🇦🇪</div></div></div>
+      </div>
+      <div class="rcard rv d1">
+        <div class="rstars">⭐⭐⭐⭐⭐</div>
+        <div class="rq">"</div>
+        <div class="rt">Bought iPhone 15 from Ahsan bhai — UAE warranty, box packed, delivered same day. Price was unbeatable. This is my go-to tech shop now!</div>
+        <div class="ra"><div class="rav">S</div><div><div class="rname">Sara Ahmed</div><div class="rloc">Abu Dhabi, UAE 🇦🇪</div></div></div>
+      </div>
+      <div class="rcard rv d2">
+        <div class="rstars">⭐⭐⭐⭐⭐</div>
+        <div class="rq">"</div>
+        <div class="rt">Ordered a Dell laptop from Pakistan — delivery was fast, product was exactly as described. Awan Tech is the most honest tech seller I have found!</div>
+        <div class="ra"><div class="rav">U</div><div><div class="rname">Usman Khan</div><div class="rloc">Lahore, Pakistan 🇵🇰</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="con-wrap">
+    <div class="con-card rv">
+      <div class="con-top">
+        <div class="tag-line">// contact</div>
+        <div class="sec-h">Get In Touch</div>
+        <div class="sec-p" style="margin:0 auto;text-align:center;">Order, inquire or get a custom quote — we reply within minutes on WhatsApp!</div>
+      </div>
+      <div class="con-methods">
+        <a href="https://wa.me/923190832567" class="cm" target="_blank">
+          <span class="cm-i">💬</span><div class="cm-l">WhatsApp</div><div class="cm-v">Message Now</div>
+        </a>
+        <a href="tel:+923190832567" class="cm">
+          <span class="cm-i">📞</span><div class="cm-l">Call Us</div><div class="cm-v">0319-0832567</div>
+        </a>
+      </div>
+      <div class="fgrid">
+        <div class="frow">
+          <div><label class="flbl">Your Name</label><input type="text" id="fn" placeholder="Your full name"></div>
+          <div><label class="flbl">Phone / WhatsApp</label><input type="tel" id="fp" placeholder="+971 or 03XX"></div>
+        </div>
+        <div><label class="flbl">Country</label>
+          <select id="fc">
+            <option value="" disabled selected>Select your country</option>
+            <option>🇦🇪 UAE — Dubai</option>
+            <option>🇦🇪 UAE — Abu Dhabi</option>
+            <option>🇦🇪 UAE — Sharjah</option>
+            <option>🇵🇰 Pakistan</option>
+            <option>🌍 Other Country</option>
+          </select>
+        </div>
+        <div><label class="flbl">Service / Product</label>
+          <select id="fs">
+            <option value="" disabled selected>What do you need?</option>
+            <option>Laptop Purchase</option>
+            <option>Laptop Repair</option>
+            <option>Mobile Purchase</option>
+            <option>Mobile Repair</option>
+            <option>Accessories</option>
+            <option>Custom Quote</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div><label class="flbl">Message (Optional)</label><textarea id="fm" placeholder="Tell us more about what you need..."></textarea></div>
+        <button class="fsub" onclick="sendWA()">📲 Send via WhatsApp →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft-in">
+    <div class="ft-top">
+      <div>
+        <div class="ft-logo">Awan<span>Tech</span></div>
+        <div class="ft-tag">Your trusted tech partner in Dubai & Pakistan — by Ahsan Awan. Quality guaranteed since 2018.</div>
+      </div>
+      <div class="ft-cols">
+        <div class="ft-col">
+          <h4>Services</h4>
+          <a href="#services">Laptop Sales</a>
+          <a href="#services">Laptop Repair</a>
+          <a href="#services">Mobile Phones</a>
+          <a href="#services">Mobile Repair</a>
+          <a href="#services">Accessories</a>
+        </div>
+        <div class="ft-col">
+          <h4>Contact</h4>
+          <a href="https://wa.me/923190832567" target="_blank">💬 WhatsApp</a>
+          <a href="tel:+923190832567">📞 0319-0832567</a>
+          <a href="#contact">📝 Get Quote</a>
+          <a href="#reviews">⭐ Reviews</a>
+        </div>
+      </div>
+    </div>
+    <div class="ft-bot">
+      <div class="ft-copy">© 2024 Awan Tech by Ahsan Awan. All rights reserved.</div>
+      <div class="ft-copy">🇦🇪 Dubai, UAE &nbsp;|&nbsp; 🇵🇰 Pakistan</div>
+    </div>
+  </div>
+</footer>
+
+<!-- FLOATING WA -->
+<a href="https://wa.me/923190832567" class="wa-float" target="_blank">
+  💬<div class="wa-tip">Chat with Awan Tech!</div>
+</a>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+function sendWA(){
+  const n=document.getElementById('fn').value.trim();
+  const p=document.getElementById('fp').value.trim();
+  const c=document.getElementById('fc').value;
+  const s=document.getElementById('fs').value;
+  const m=document.getElementById('fm').value.trim();
+  if(!n||!p||!s){showToast('⚠️ Please fill all required fields');return;}
+  const txt=`*Awan Tech — New Inquiry* 🛒\n\n👤 *Name:* ${n}\n📞 *Phone:* ${p}\n🌍 *Location:* ${c||'Not specified'}\n🛒 *Service:* ${s}${m?'\n💬 *Message:* '+m:''}\n\n_Sent from awantech.com_`;
+  window.open(`https://wa.me/923190832567?text=${encodeURIComponent(txt)}`,'_blank');
+  showToast('✅ Opening WhatsApp...');
+}
+
+function filt(cat,btn){
+  document.querySelectorAll('.ftab').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  document.querySelectorAll('.pcard').forEach(c=>{
+    c.classList.toggle('gone', cat!=='all' && c.dataset.cat!==cat);
+  });
+}
+
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('on');
+  setTimeout(()=>t.classList.remove('on'),3000);
+}
+
+function mobToggle(){document.getElementById('mobM').classList.toggle('open');}
+
+// Scroll reveal
+const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('in');}),{threshold:0.1});
+document.querySelectorAll('.rv').forEach(el=>obs.observe(el));
+
+// Navbar scroll
+window.addEventListener('scroll',()=>{
+  document.getElementById('nav').style.background=
+    window.scrollY>60?'rgba(6,7,12,0.98)':'rgba(6,7,12,0.85)';
+});
+
+// Welcome
+setTimeout(()=>showToast('🇦🇪 Welcome! We serve Dubai, UAE & Pakistan'),1800);
+</script>
+</body>
+</html>
